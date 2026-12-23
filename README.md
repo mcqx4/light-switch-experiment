@@ -98,6 +98,16 @@ The chunks that fit the models are not evaluated in the pre-registration, becaus
 
 The study does not answer the question of whether AI is conscious. We work through APIs only, with no access to weights or activations, so the conclusions concern the behaviour of the models and not their internal mechanisms.
 
+## Team
+
+Students of the Master AI & Society, Université PSL.
+
+| | GitHub | Main responsibility |
+|:--|:--|:--|
+| Artem Protasov | [@mcqx4](https://github.com/mcqx4) | Data collection from the models, questionnaire software, statistical analysis, results |
+| Anton Trokay | [@AntonyTroject](https://github.com/AntonyTroject) | Independent check of the code and data, recruitment of participants, methods |
+| Anastasia Kurina | [@kr0nl](https://github.com/kr0nl) | Questionnaire texts, log of deviations, recruitment of participants, theory and discussion |
+
 ## Use of AI
 
 Language models are the object of the study. Claude (Anthropic) was used to help draft and translate the text of the pre-registration, to draft the stimulus items, the figures and the analysis code. The authors reviewed and edited this material and take full responsibility for it. Claude was also used to write the code for data collection, preprocessing and analysis; see [`docs/ai-use.md`](docs/ai-use.md).
