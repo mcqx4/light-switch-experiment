@@ -49,12 +49,20 @@ uv run python scripts/preprocess.py
 ```
 
 ```bash
+Rscript analysis/independent_check.R
+```
+
+```bash
 Rscript analysis/fit_models.R
 ```
 
 ```bash
 Rscript -e 'rmarkdown::render("report.Rmd")'
 ```
+
+`independent_check.R` reads the raw logs a second time, in another language and without any code from `harness/`, and compares the result with `data/trials_models.csv`.
+
+The answers of the people are added later: put the export of the questionnaire into `data/raw/humans.json` (see `questionnaire/README.md`) and run the first and the last command again. Until then the report covers the models only. The models need not be fitted again, because the answers of the people do not enter them.
 
 The models and the decision rules are not copied: `analysis/prereg.R` takes the code directly from `preregistration.Rmd` and runs it.
 

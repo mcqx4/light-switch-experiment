@@ -31,9 +31,12 @@ if (fits$data_md5 != unname(tools::md5sum(data_file("trials_models.csv")))) {
 env <- list2env(fits, parent = globalenv())
 verdicts <- decide(env, rmd)          # registered decision rules
 d <- fits$d
-humans <- read.csv(data_file("trials_humans.csv"))
 completeness <- read.csv(data_file("completeness.csv"))
-people <- read.csv(data_file("completeness_humans.csv"))
+with_people <- file.exists(data_file("trials_humans.csv"))   # FALSE until the questionnaire is over
+if (with_people) {
+  humans <- read.csv(data_file("trials_humans.csv"))
+  people <- read.csv(data_file("completeness_humans.csv"))
+}
 items <- read.csv("items.csv", stringsAsFactors = FALSE)
 
 model_names <- c(claude = "Claude Fable 5.2", gpt = "GPT-6.3 Astra", gemini = "Gemini 4 Carbon", deepseek = "DeepSeek V4 Pro")
@@ -63,9 +66,13 @@ cat('<div style="border:2px solid #a13a1e;padding:0.75em 1em;margin:1em 0"><stro
 stage2 <- completeness[completeness$part != "stage1", ]
 stage1 <- completeness[completeness$part == "stage1", ]
 r_op <- cor(d$own_p, d$others_p, use = "complete.obs")
+people_text <- if (with_people) {
+  sprintf("Of the %d people who started the questionnaire, %d did not complete it and %d %s under 18; the remaining %d gave %d trials.",
+          people$started, people$incomplete, people$under_18, if (people$under_18 == 1) "was" else "were", people$analysed, nrow(humans))
+} else "**The questionnaire for people has not been carried out yet, so this version reports the models only.** The registered hypotheses H1 to H3 concern the models; the people serve as a descriptive reference."
 ```
 
-Stage 1 gave `r format(sum(stage1$obtained), big.mark = ",")` of the `r format(sum(stage1$planned), big.mark = ",")` planned calls and stage 2 `r format(sum(stage2$obtained), big.mark = ",")` of the `r format(sum(stage2$planned), big.mark = ",")` planned trials. After the registered exclusions `r format(nrow(d), big.mark = ",")` trials were analysed. Of the `r people$started` people who started the questionnaire, `r people$incomplete` did not complete it and `r people$under_18` `r if (people$under_18 == 1) "was" else "were"` under 18; the remaining `r people$analysed` gave `r nrow(humans)` trials.
+Stage 1 gave `r format(sum(stage1$obtained), big.mark = ",")` of the `r format(sum(stage1$planned), big.mark = ",")` planned calls and stage 2 `r format(sum(stage2$obtained), big.mark = ",")` of the `r format(sum(stage2$planned), big.mark = ",")` planned trials. After the registered exclusions `r format(nrow(d), big.mark = ",")` trials were analysed. `r people_text`
 
 ```{r completeness}
 part_names <- c(stage1 = "Stage 1 (calls)", reactive = "Reactive (trials)", continuous = "Continuous (trials)")
@@ -153,20 +160,23 @@ desc <- list2env(list(d = d), parent = globalenv())
 old <- setwd(folder)
 registered <- list()
 for (e in prereg_code("descriptives", rmd)) {          # registered code
+  if (!with_people && "h" %in% all.vars(e)) next         # h: the human data
   value <- eval(e, desc)
   if (is.data.frame(value) && is.matrix(value$rejected)) registered <- c(registered, list(value))
 }
 setwd(old)
 flat <- function(x) cbind(x[setdiff(names(x), "rejected")], as.data.frame(x$rejected))
-models_rate <- flat(registered[[1]]); humans_rate <- flat(registered[[2]])
-rates <- rbind(
-  data.frame(group = model_names[as.character(models_rate$model)],
+models_rate <- flat(registered[[1]])
+rates <- data.frame(group = model_names[as.character(models_rate$model)],
              panel = ifelse(models_rate$condition == "reactive", "Reactive", "Continuous"),
-             models_rate[c("swapped", "rate", "lower95", "upper95", "n")]),
-  data.frame(group = "People", panel = "Humans", humans_rate[c("swapped", "rate", "lower95", "upper95", "n")]))
+             models_rate[c("swapped", "rate", "lower95", "upper95", "n")])
+if (with_people) {
+  humans_rate <- flat(registered[[2]])
+  rates <- rbind(rates, data.frame(group = "People", panel = "Humans", humans_rate[c("swapped", "rate", "lower95", "upper95", "n")]))
+}
 rates$trial <- ifelse(rates$swapped == 1, "swapped", "genuine")
-rates$panel <- factor(rates$panel, levels = c("Reactive", "Continuous", "Humans"))
-rates$group <- factor(rates$group, levels = rev(c(model_names, "People")))
+rates$panel <- factor(rates$panel, levels = c("Reactive", "Continuous", if (with_people) "Humans"))
+rates$group <- factor(rates$group, levels = rev(c(model_names, if (with_people) "People")))
 plot_rates(rates)
 ```
 
@@ -203,9 +213,21 @@ knitr::kable(by_model, row.names = FALSE, align = "lrrrr",
              caption = "Table 5. Exploratory: odds ratios for each model (median and 90% interval).")
 ```
 
-**Models and people on the same `r sum(items$human_set == "yes")` questions.** The models were warned that records may have been altered and the people were not, so this is a reference point and not a matched comparison.
+**Position of the question.** How the odds ratio of the swap changes from the first to the last question of a session.
 
-```{r humans-models}
+```{r position}
+dp <- as_draws_df(fits$e_position)
+slope <- dp$`b_swapped_c:position_c`; by_mode <- dp$`b_swapped_c:condition_c:position_c`
+knitr::kable(data.frame(c("Reactive", "Continuous"), c(or_cell(slope - by_mode / 2), or_cell(slope + by_mode / 2))),
+             col.names = c("Mode", "Ratio of odds ratios, last vs first position"), align = "lr",
+             caption = "Table 6. Exploratory: 1 means no change with position; below 1, swaps are noticed better later in the session.")
+```
+
+```{r humans-text, results="asis", eval=with_people}
+cat(sprintf("**Models and people on the same %d questions.** The models were warned that records may have been altered and the people were not, so this is a reference point and not a matched comparison.", sum(items$human_set == "yes")))
+```
+
+```{r humans-models, eval=with_people}
 shared <- as.integer(items$item[items$set == "main" & items$human_set == "yes"])
 sub <- d[as.integer(as.character(d$item)) %in% shared, ]
 wilson <- function(x) { ci <- desc$rate_ci(x); data.frame(rate = ci[["rate"]], lower95 = ci[["lower95"]], upper95 = ci[["upper95"]]) }
@@ -218,22 +240,15 @@ both <- rbind(collect_rates(sub, c("panel", "group")), collect_rates(humans, c("
 both <- both[order(factor(both$panel, c("Reactive", "Continuous", "Humans")), match(both$group, model_names)), ]
 knitr::kable(rate_table(both, c("panel", "group")), row.names = FALSE, align = "llrrr",
              col.names = c("Condition", "Group", "Swapped answers rejected", "Genuine answers rejected", "Difference, points"),
-             caption = "Table 6. Exploratory: the questions shared with the human questionnaire.")
+             caption = "Table 7. Exploratory: the questions shared with the human questionnaire.")
 ```
 
-**Position of the question.** How the odds ratio of the swap changes from the first to the last question of a session.
-
-```{r position}
-dp <- as_draws_df(fits$e_position)
-slope <- dp$`b_swapped_c:position_c`; by_mode <- dp$`b_swapped_c:condition_c:position_c`
-knitr::kable(data.frame(c("Reactive", "Continuous"), c(or_cell(slope - by_mode / 2), or_cell(slope + by_mode / 2))),
-             col.names = c("Mode", "Ratio of odds ratios, last vs first position"), align = "lr",
-             caption = "Table 7. Exploratory: 1 means no change with position; below 1, swaps are noticed better later in the session.")
+```{r prior-text, results="asis", eval=with_people}
+known <- unique(humans[c("participant", "prior_knowledge")])
+cat(sprintf("**Prior knowledge.** %d of %d people said that they had known about possible swaps.", sum(known$prior_knowledge), nrow(known)))
 ```
 
-**Prior knowledge.** `r known <- unique(humans[c("participant", "prior_knowledge")]); sum(known$prior_knowledge)` of `r nrow(known)` people said that they had known about possible swaps.
-
-```{r prior-knowledge}
+```{r prior-knowledge, eval=with_people}
 humans$panel <- ifelse(humans$prior_knowledge == 1, "Knew in advance", "Did not know")
 pk <- collect_rates(humans, c("panel", "group"))
 knitr::kable(rate_table(pk, c("panel", "group"))[, -2], row.names = FALSE, align = "lrrr",
