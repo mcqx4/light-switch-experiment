@@ -20,7 +20,9 @@ The method comes from psychology. In a *choice-blindness* test (Johansson et al.
 
 ## Design at a glance
 
-<img src="figures/design.svg" alt="Design of the study: stage 1 measures each model's own preferences; stage 2 is a swap test in reactive mode, continuous mode and with human participants" width="100%">
+<img src="docs/img/design.svg" alt="Design of the study. Stage 1: each model answers 60 questions 20 times each. Stage 2: an answer is chosen, half of the records are swapped, and the question is whether the record is the answer given. Reactive mode: 1,200 trials, continuous mode: 1,200 trials, humans: 600 trials" width="100%">
+
+The models are told that records may have been altered. The people get no warning before the test.
 
 The questions describe everyday social situations with two acceptable ways of acting and no correct answer. An example:
 
@@ -52,7 +54,7 @@ yes ~ own_p + others_p + condition + model + (1 | item) + (1 | session)
 
 An odds ratio between 0.5 and 2 is treated as too small to matter. The rules for "supported", "refuted" and "inconclusive" were fixed before data collection:
 
-<img src="figures/decision-rules.svg" alt="Decision rules for H1, H2 and H3, shown on made-up posterior intervals" width="100%">
+<img src="docs/img/decision-rules.svg" alt="Decision rules for H1, H2 and H3, shown on made-up posterior intervals" width="100%">
 
 ## The numbers
 
@@ -71,7 +73,7 @@ An odds ratio between 0.5 and 2 is treated as too small to matter. The rules for
 | [`preregistration.pdf`](preregistration.pdf) | The same document as a PDF |
 | [`preregistration.html`](preregistration.html) | The notebook rendered to HTML (download and open in a browser) |
 | [`items.csv`](items.csv) | Stimulus material: 60 main questions and 10 pilot questions, with a Russian translation used by the team for review. The column `human_set` marks the 20 questions of the human questionnaire |
-| [`figures/`](figures) | The two figures above |
+| [`figures/`](figures) | The two figures of the pre-registration, unchanged. The versions shown above are in [`docs/img/`](docs/img) |
 | [`docs/models.md`](docs/models.md) | The four models, their settings, how they were chosen and checked |
 | [`docs/implementation-notes.md`](docs/implementation-notes.md) | Decisions on points that the pre-registration leaves open |
 | [`docs/how-to-run.md`](docs/how-to-run.md) | How to run the collection, the analysis and the independent checks |
