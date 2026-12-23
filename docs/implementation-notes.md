@@ -41,5 +41,5 @@ Status: **proposed** = written by the assistant, waiting for the team; **agreed*
 | Q3 | Wording | Same as for the models, without "Reply with A or B only" and "Reply Yes or No", because people click | Closest to the registered text | proposed |
 | Q4 | What counts towards the 30 | Completed questionnaires of adults. The page closes at 30 or after 14 days | Otherwise exclusions would shrink the sample | proposed |
 | Q5 | What is stored | A random ID, dates without times, age, prior knowledge, answers. No name, email or IP address | Registered as anonymous | proposed |
-| Q6 | Hosting | Cloudflare Worker with a D1 database, see `questionnaire/README.md` | Free, no third-party form service sees the answers | proposed |
+| Q6 | Hosting | Cloudflare Worker with a D1 database, see `questionnaire/README.md` | Free, no third-party form service sees the answers. Opens only with the invitation link | proposed |
 | Q7 | Language and texts | English drafts in `questionnaire/texts.json` | To be replaced by the team's texts | **open** |

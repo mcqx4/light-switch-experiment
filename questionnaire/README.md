@@ -11,7 +11,7 @@ A page with 20 everyday questions, a small server and a database. **It is not on
 | `schema.sql` | The database table |
 | `test.mjs` | Tests: `node --test questionnaire/test.mjs` |
 
-The page never receives the words about swaps before the end. The server is closed until `OPEN_ON` is set to a date, and closes after 14 days or 30 completed questionnaires of adults.
+The page never receives the words about swaps before the end. The server is closed until `OPEN_ON` is set to a date and the secret `INVITE` is set, and closes after 14 days or 30 completed questionnaires of adults.
 
 ## Try it on your own computer
 
@@ -20,10 +20,16 @@ npx wrangler@4.156.0 d1 execute everyday-choices --local --config questionnaire/
 ```
 
 ```bash
-npx wrangler@4.156.0 dev --local --config questionnaire/wrangler.toml --var OPEN_ON:2026-12-24
+npx wrangler@4.156.0 dev --local --config questionnaire/wrangler.toml --var OPEN_ON:2026-12-24 --var INVITE:try
 ```
 
-Then open the address that the second command prints. The answers stay on your computer.
+Then open the address that the second command prints and add `/?i=try` to it. The answers stay on your computer.
+
+## Protection
+
+- Only the link that ends with `?i=<INVITE>` opens the questionnaire. Participants may forward it.
+- At most 30 requests a minute from one address. The address is used for counting and is not stored.
+- Answers are accepted until the end of the day after the start. Someone who started before the 30th questionnaire arrived may still finish, so the sample can end slightly above 30.
 
 ## Export the answers
 

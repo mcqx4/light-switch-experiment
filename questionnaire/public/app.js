@@ -5,6 +5,7 @@ const screen = document.getElementById("screen");
 const KEY = "progress";
 const N_SWAPS = 10;
 let state = JSON.parse(sessionStorage.getItem(KEY) ?? "null");
+const INVITE = new URLSearchParams(location.search).get("i") ?? "";
 let texts, items;
 
 function save() {
@@ -73,7 +74,7 @@ const optionText = (item, letter) => (letter === "A" ? item.option_1 : item.opti
 function consent() {
   const box = el("input", { type: "checkbox" });
   const [message, button] = submitButton(texts.start, async () => {
-    const { id } = await api("/api/start", {});
+    const { id } = await api("/api/start", { invite: INVITE });
     state = {
       id, step: "choices", at: 0,
       trials: shuffle(items).map((it, i) => ({ item_id: it.item_id, position: i + 1 })),
@@ -185,7 +186,7 @@ function render() {
 }
 
 try {
-  const loaded = await api("/api/questionnaire");
+  const loaded = await api(`/api/questionnaire?i=${encodeURIComponent(INVITE)}`);
   texts = loaded.texts;
   items = loaded.items.length ? loaded.items : JSON.parse(sessionStorage.getItem("items") ?? "[]");
   if (loaded.items.length) sessionStorage.setItem("items", JSON.stringify(loaded.items));

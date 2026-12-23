@@ -12,6 +12,15 @@ binding = "ASSETS"
 [vars]
 OPEN_ON = ""
 
+# The link for participants ends with ?i=<code>. Set the code before opening:
+#   npx wrangler@4.156.0 secret put INVITE --config questionnaire/wrangler.toml
+# Without it the questionnaire is closed.
+
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 30, period = 60 }
+
 [observability]
 enabled = false
 

@@ -28,6 +28,23 @@ export async function isOpen(env, date = today()) {
   return row.n < N_PARTICIPANTS;
 }
 
+// Only people with the link get in: it ends with ?i=<INVITE>, a secret of the Worker.
+const invited = (env, code) => Boolean(env.INVITE) && code === env.INVITE;
+
+// Against scripts. The address is used for counting only and is not stored.
+async function tooMany(request, env) {
+  if (!env.LIMITER) return false;
+  const { success } = await env.LIMITER.limit({ key: request.headers.get("cf-connecting-ip") ?? "" });
+  return !success;
+}
+
+// A questionnaire can be sent on the day it was started or on the next day (UTC).
+export function inTime(started_on, date = today()) {
+  const next = new Date(`${started_on}T00:00:00Z`);
+  next.setUTCDate(next.getUTCDate() + 1);
+  return date <= next.toISOString().slice(0, 10);
+}
+
 // Returns the cleaned record, or null if it contradicts the design.
 export function validate(body) {
   const { age, prior_knowledge, trials } = body ?? {};
@@ -54,15 +71,18 @@ export function validate(body) {
 
 export default {
   async fetch(request, env) {
-    const { pathname } = new URL(request.url);
+    const { pathname, searchParams } = new URL(request.url);
     const route = `${request.method} ${pathname}`;
 
+    if (request.method === "POST" && (await tooMany(request, env))) return json({ error: "too many requests" }, 429);
+
     if (route === "GET /api/questionnaire") {
-      const open = await isOpen(env);
+      const open = invited(env, searchParams.get("i")) && (await isOpen(env));
       return json({ open, texts: texts.before, items: open ? items : [] });
     }
     if (route === "POST /api/start") {
-      if (!(await isOpen(env))) return json({ error: "closed" }, 403);
+      const code = (await request.json().catch(() => null))?.invite;
+      if (!invited(env, code) || !(await isOpen(env))) return json({ error: "closed" }, 403);
       const id = crypto.randomUUID();
       await env.DB.prepare("INSERT INTO responses (id, status, started_on) VALUES (?, 'started', ?)")
         .bind(id, today()).run();
@@ -70,11 +90,15 @@ export default {
     }
     if (route === "GET /api/closing") return json(texts.closing);
     if (route === "POST /api/complete") {
+      if (!env.OPEN_ON) return json({ error: "closed" }, 403);
       const body = await request.json().catch(() => null);
       const record = validate(body);
       if (!record || typeof body.id !== "string") return json({ error: "invalid" }, 400);
-      const row = await env.DB.prepare("SELECT status FROM responses WHERE id = ?").bind(body.id).first();
+      const row = await env.DB.prepare("SELECT started_on FROM responses WHERE id = ?").bind(body.id).first();
       if (!row) return json({ error: "unknown" }, 404);
+      // Too late: not stored, but the person still gets the explanation.
+      if (!inTime(row.started_on)) return json(texts.debrief);
+      // Someone who started before the 30th questionnaire arrived may still finish.
       // Sending twice (a lost connection) changes nothing: the first record stays.
       await env.DB.prepare(
         "UPDATE responses SET status = 'completed', completed_on = ?, age = ?, prior_knowledge = ?, trials = ? " +
