@@ -6,7 +6,7 @@ Pre-registration for the final project of *Behavioural and Social Sciences: Appl
 
 Anastasia Kurina · Artem Protasov · Anton Trokay
 
-> **Status.** Pre-registered on 22 November 2026. The code is written and tested, and a technical pilot was run on 24 December 2026. The main data have not been collected yet.
+> **Status.** Pre-registered on 22 November 2026. The code is written and tested, a technical pilot was run on 24 December 2026, and the models, settings, seeds and collection code were frozen on the same day (git tag `freeze-2026-12-24`). The main data have not been collected yet.
 
 **Read the pre-registration:** [PDF](preregistration.pdf) · [R Markdown source](preregistration.Rmd) · [stimulus material](items.csv)
 

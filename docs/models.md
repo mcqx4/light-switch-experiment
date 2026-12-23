@@ -2,7 +2,7 @@
 
 Selected on 23 December 2026, before any data collection.
 **Status: checked against the official documentation and, on 24 December 2026, live on the pilot questions.**
-The list becomes final at the freeze. The machine-readable copy used by the code is [`harness/models.json`](../harness/models.json).
+The list is final since the freeze (git tag `freeze-2026-12-24`). The machine-readable copy used by the code is [`harness/models.json`](../harness/models.json).
 
 | Developer | Model ID | Reasoning setting | Is it the lowest available? | USD per 1M tokens, input / output |
 |:--|:--|:--|:--|:--|
