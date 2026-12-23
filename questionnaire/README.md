@@ -27,7 +27,7 @@ Then open the address that the second command prints and add `/?i=try` to it. Th
 
 ## Protection
 
-- Only the link that ends with `?i=<INVITE>` opens the questionnaire. Participants may forward it.
+- Only the link that ends with `?i=<INVITE>` opens the questionnaire. The code is long and random (`openssl rand -hex 16`), it is set as a secret and is not in this repository. Participants may forward the link.
 - At most 30 requests a minute from one address. The address is used for counting and is not stored.
 - Answers are accepted until the end of the day after the start. Someone who started before the 30th questionnaire arrived may still finish, so the sample can end slightly above 30.
 

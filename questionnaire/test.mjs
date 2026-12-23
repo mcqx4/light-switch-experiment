@@ -102,6 +102,7 @@ test("too many requests are refused before anything is stored", async () => {
   const { db, env, call } = setup();
   env.LIMITER = { limit: async () => ({ success: false }) };
   assert.equal((await call("POST", "/api/start", { invite: "code" })).status, 429);
+  assert.equal((await call("GET", "/api/questionnaire?i=code")).status, 429); // no guessing of the code
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM responses").get().n, 0);
 });
 

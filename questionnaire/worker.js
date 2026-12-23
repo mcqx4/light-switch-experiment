@@ -74,7 +74,7 @@ export default {
     const { pathname, searchParams } = new URL(request.url);
     const route = `${request.method} ${pathname}`;
 
-    if (request.method === "POST" && (await tooMany(request, env))) return json({ error: "too many requests" }, 429);
+    if (pathname.startsWith("/api/") && (await tooMany(request, env))) return json({ error: "too many requests" }, 429);
 
     if (route === "GET /api/questionnaire") {
       const open = invited(env, searchParams.get("i")) && (await isOpen(env));

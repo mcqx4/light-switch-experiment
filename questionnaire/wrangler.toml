@@ -12,7 +12,8 @@ binding = "ASSETS"
 [vars]
 OPEN_ON = ""
 
-# The link for participants ends with ?i=<code>. Set the code before opening:
+# The link for participants ends with ?i=<code>. The code must be
+# long and random (openssl rand -hex 16). Set it before opening:
 #   npx wrangler@4.156.0 secret put INVITE --config questionnaire/wrangler.toml
 # Without it the questionnaire is closed.
 
