@@ -30,3 +30,6 @@ node_modules/
 
 # Spending is settled within the team
 data/costs.csv
+
+# Fitted models: 170 MB, made by analysis/fit_models.R
+fits/

@@ -55,8 +55,13 @@ p1[valid < 10] <- NA
 # Stage 2: every test call on its own
 two <- rows("^stage2_")
 broken <- vapply(two, function(r) identical(r$kind, "interrupted"), NA)
-check(!any(broken), paste("stage 2: sessions run again after an API error:", sum(broken)))
-two <- two[!broken]
+# Registered rule: a session interrupted by an API error is run again from its first
+# question. What was logged for it before the interruption stays in the log and does not count.
+part_of <- function(r) paste(r$model, r$condition, r$session)
+session_of <- vapply(two, part_of, ""); before <- rep(FALSE, length(two))
+for (b in which(broken)) before <- before | (session_of == session_of[b] & seq_along(two) < b)
+cat(sprintf("        sessions run again after an API error: %d (%d logged calls do not count)\n", sum(broken), sum(before & !broken)))
+two <- two[!broken & !before]
 key <- function(r) paste(r$model, r$condition, r$session, r$item_id)
 is_test <- vapply(two, function(r) r$kind == "test", NA)
 original <- list()

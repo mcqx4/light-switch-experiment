@@ -35,7 +35,7 @@ plot_or <- function(d) {
     geom_vline(xintercept = 1, colour = ink_soft, linewidth = 0.4) +
     geom_linerange(aes(xmin = lower90, xmax = upper90), colour = trial_colours[[1]], linewidth = 0.8) +
     geom_point(shape = 21, fill = trial_colours[[1]], colour = "white", stroke = 0.9, size = 3.6) +
-    scale_x_log10(breaks = c(0.05, 0.1, 0.25, 0.5, 1, 2, 4, 10, 25, 100),
+    scale_x_log10(breaks = c(0.025, 0.05, 0.1, 0.25, 0.5, 1, 2, 4, 10, 25, 50, 100),
                   labels = function(x) format(x, drop0trailing = TRUE, trim = TRUE, scientific = FALSE)) +
     labs(x = "Odds ratio of \u201cYes\u201d, log scale (median and 90% interval; grey: too small to matter)", y = NULL) +
     theme_report() + theme(panel.grid.major.y = element_blank())

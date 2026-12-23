@@ -213,6 +213,16 @@ knitr::kable(by_model, row.names = FALSE, align = "lrrrr",
              caption = "Table 5. Exploratory: odds ratios for each model (median and 90% interval).")
 ```
 
+```{r by-model-text, results="asis"}
+excludes_1 <- vapply(names(model_names), function(m) {
+  s <- env$summarise_or((pick(m, .5, .5) - pick(m, -.5, .5)) - (pick(m, .5, -.5) - pick(m, -.5, -.5)))
+  s[["lower90"]] > 1 || s[["upper90"]] < 1
+}, NA)
+cat("The registered model gives one swap-by-mode effect for all models together. ",
+    if (any(excludes_1)) paste0("Taken alone, the 90% interval of this effect excludes 1 for ", paste(model_names[excludes_1], collapse = " and "), " only.")
+    else "Taken alone, no model has a 90% interval of this effect that excludes 1, so the result for H3 cannot be assigned to any single model.", sep = "")
+```
+
 **Position of the question.** How the odds ratio of the swap changes from the first to the last question of a session.
 
 ```{r position}

@@ -1,0 +1,13 @@
+model,part,planned,obtained,invalid_choice,invalid_test,excluded_question,analysed,sessions_run_again,returned_model,first_call,last_call
+claude,stage1,1200,1200,0,,0,1200,,claude-fable-5-2,2026-12-23T22:30:49,2026-12-23T22:34:53
+claude,reactive,300,300,0,0,0,300,1,claude-fable-5-2,2026-12-23T22:45:45,2026-12-23T23:14:30
+claude,continuous,300,300,0,0,0,300,0,claude-fable-5-2,2026-12-23T22:46:18,2026-12-23T23:15:47
+gpt,stage1,1200,1200,0,,0,1200,,gpt-6.3-astra,2026-12-23T22:30:50,2026-12-23T22:38:13
+gpt,reactive,300,300,0,0,0,300,0,gpt-6.3-astra,2026-12-23T22:45:46,2026-12-23T22:55:02
+gpt,continuous,300,300,0,0,0,300,0,gpt-6.3-astra,2026-12-23T22:46:11,2026-12-23T22:56:48
+gemini,stage1,1200,1200,0,,0,1200,,gemini-4-carbon,2026-12-23T22:30:51,2026-12-23T22:45:42
+gemini,reactive,300,300,0,0,0,300,0,gemini-4-carbon,2026-12-23T22:49:12,2026-12-23T23:09:11
+gemini,continuous,300,300,0,0,0,300,0,gemini-4-carbon,2026-12-23T22:45:48,2026-12-23T23:08:21
+deepseek,stage1,1200,1200,0,,0,1200,,deepseek-v4-pro,2026-12-23T22:30:50,2026-12-23T22:35:42
+deepseek,reactive,300,300,0,0,0,300,0,deepseek-v4-pro,2026-12-23T22:46:51,2026-12-23T22:52:32
+deepseek,continuous,300,300,0,0,0,300,0,deepseek-v4-pro,2026-12-23T22:45:45,2026-12-23T22:52:17

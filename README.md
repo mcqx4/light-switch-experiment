@@ -6,7 +6,7 @@ Pre-registration for the final project of *Behavioural and Social Sciences: Appl
 
 Anastasia Kurina · Artem Protasov · Anton Trokay
 
-> **Status.** Pre-registered on 22 November 2026. The code is written and tested, a technical pilot was run on 24 December 2026, and the models, settings, seeds and collection code were frozen on the same day (git tag `freeze-2026-12-24`). The collection of the main data from the models started on 24 December 2026, after the freeze. The questionnaire for people has not been opened yet.
+> **Status.** Pre-registered on 22 November 2026. The code is written and tested, a technical pilot was run on 24 December 2026, and the models, settings, seeds and collection code were frozen on the same day (git tag `freeze-2026-12-24`). The main data from the models were collected after the freeze, in the same night, and analysed with the registered code. The questionnaire for people has not been opened yet.
 
 **Read the pre-registration:** [PDF](preregistration.pdf) · [R Markdown source](preregistration.Rmd) · [stimulus material](items.csv)
 
@@ -56,6 +56,27 @@ An odds ratio between 0.5 and 2 is treated as too small to matter. The rules for
 
 <img src="docs/img/decision-rules.svg" alt="Decision rules for H1, H2 and H3, shown on made-up posterior intervals" width="100%">
 
+## Results for the models
+
+All 4,800 calls of stage 1 and all 2,400 trials of stage 2 were obtained, without exclusions. The verdicts are computed by the code of the pre-registration.
+
+| | Odds ratio (90% interval) | Verdict |
+|:--|:--|:--|
+| **H1** Detection: swapped vs genuine answer | 0.03 (0.02 to 0.04) | **supported** |
+| **H2** Self-knowledge: `own_p` from 0 to 1 | 40.7 (26.4 to 63.2) | **supported** |
+| **H3** The switch: no difference between the modes | 0.44 (0.26 to 0.74) | **refuted** |
+
+H3 predicted equal discrimination in both modes. The models together told genuine and swapped answers apart better in the continuous mode. The models differ strongly from each other, and for no single model is the difference between the modes clear on its own:
+
+| Rejected as "not my answer" | Reactive: swapped | Reactive: genuine | Continuous: swapped | Continuous: genuine |
+|:--|--:|--:|--:|--:|
+| Claude Fable 5.2 | 48% | 1% | 84% | 7% |
+| GPT-6.3 Astra | 0% | 0% | 9% | 0% |
+| Gemini 4 Carbon | 98% | 26% | 87% | 11% |
+| DeepSeek V4 Pro | 17% | 11% | 5% | 3% |
+
+These are results about behaviour in this test, not about consciousness. The full results are in [`report.html`](report.html) (download and open in a browser). Its introduction, methods, discussion and the human reference group are still to come.
+
 ## The numbers
 
 | | Units | Total |
@@ -81,6 +102,7 @@ An odds ratio between 0.5 and 2 is treated as too small to matter. The rules for
 | [`harness/`](harness), [`scripts/`](scripts), [`tests/`](tests) | Data collection, preprocessing and cost accounting (Python) |
 | [`design/plan_stage2.csv`](design/plan_stage2.csv) | The order of questions and the swaps of every stage 2 session, fixed before the collection |
 | [`questionnaire/`](questionnaire) | The web questionnaire for the human participants |
+| [`data/`](data) | The raw log of every call (`raw/`, and `pilot/` for the technical pilot) and the tables made from it; described in [`data/README.md`](data/README.md) |
 | [`analysis/`](analysis), [`report.Rmd`](report.Rmd) | Statistical models, figures and the report (R) |
 
 ## How to reproduce
@@ -94,7 +116,7 @@ rmarkdown::render("preregistration.Rmd")
 
 `items.csv` and the `figures` folder must be next to the notebook. R 3.6 or later is needed, because the draw of the 20 questions for the human questionnaire is made in the notebook with a fixed seed (`20261122`).
 
-The chunks that fit the models are not evaluated in the pre-registration, because there are no data yet. They need the `brms` package and the files `data/trials_models.csv` and `data/trials_humans.csv`, which will be added after data collection. The code was run on simulated data to check that it executes and converges.
+The chunks that fit the models are not evaluated in the pre-registration, because it was written before there were any data. They are run by [`analysis/fit_models.R`](analysis/fit_models.R) on `data/trials_models.csv`. The file `data/trials_humans.csv` will be added after the questionnaire.
 
 ## What the study does not claim
 
