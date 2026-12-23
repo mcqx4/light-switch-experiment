@@ -1,0 +1,22 @@
+[project]
+name = "light-switch-harness"
+version = "0.1.0"
+description = "Data collection harness for the Light-Switch Experiment"
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.27"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.ruff]
+line-length = 130
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*.py" = ["E402"]  # the repository root is added to sys.path first
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

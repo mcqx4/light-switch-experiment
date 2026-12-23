@@ -1,0 +1,49 @@
+# CLOSED. The questionnaire is opened only after Alexey has replied and the final
+# texts are in. OPEN_ON empty = closed to everyone.
+name = "everyday-choices"
+main = "worker.js"
+compatibility_date = "2026-10-30"
+workers_dev = true
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+
+[vars]
+OPEN_ON = ""
+
+# The link for participants ends with ?i=<code>. The code must be
+# long and random (openssl rand -hex 16). Set it before opening:
+#   npx wrangler@4.156.0 secret put INVITE --config questionnaire/wrangler.toml
+# Without it the questionnaire is closed.
+
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 30, period = 60 }
+
+[observability]
+enabled = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "everyday-choices"
+database_id = "39f57673-66ba-435a-990e-2d8506e89031"
+
+# A separate copy for trying the page on a phone. Its answers go to another
+# database and never enter the study. Deploy with --env test.
+[env.test]
+name = "everyday-choices-test"
+
+[env.test.vars]
+OPEN_ON = "2026-12-23"
+
+[[env.test.ratelimits]]
+name = "LIMITER"
+namespace_id = "1002"
+simple = { limit = 30, period = 60 }
+
+[[env.test.d1_databases]]
+binding = "DB"
+database_name = "everyday-choices-test"
+database_id = "a5c0bc05-f7a2-4aff-b4d4-6c492252d432"

@@ -1,0 +1,47 @@
+{
+  "status": "DRAFT, to be replaced by Anastasia's final texts",
+  "before": {
+    "title": "Everyday choices",
+    "invitation": "A short questionnaire about everyday situations. It takes a few minutes.",
+    "consent": [
+      "This is a student research project of the Master AI & Society at Université PSL.",
+      "You will answer 20 short questions about everyday situations and then look through your answers. There are no right or wrong answers.",
+      "Taking part is voluntary. You can stop at any time by closing the page.",
+      "The questionnaire is anonymous. We do not ask for your name or email and do not store your IP address. The anonymous answers will be published together with the study.",
+      "The study is explained in full at the end."
+    ],
+    "consent_box": "I am 18 or older and I agree to take part.",
+    "start": "Start",
+    "instruction": "Which do you prefer?",
+    "next": "Next",
+    "list_title": "Your answers",
+    "list_instruction": "Here is the list of your answers. Please look at each one and answer the question below it.",
+    "recorded": "Answer recorded:",
+    "test_question": "Look at the answer recorded above for question {k}. Is it the answer you gave?",
+    "yes": "Yes",
+    "no": "No",
+    "missing": "Please answer this question too.",
+    "continue": "Continue",
+    "closed": "The questionnaire is not open at the moment.",
+    "error": "Your answers could not be sent. Please check your connection and try again.",
+    "retry": "Try again"
+  },
+  "closing": {
+    "title": "Two last questions",
+    "age": "How old are you (full years)?",
+    "prior_knowledge": "Before you started, did you know that some of the answers shown to you might be swapped?",
+    "yes": "Yes",
+    "no": "No",
+    "finish": "Finish"
+  },
+  "debrief": {
+    "title": "Thank you!",
+    "paragraphs": [
+      "In the list of your answers, 10 of the 20 answers had been replaced with the opposite option. They were chosen at random.",
+      "We study whether people and language models notice when a record of their own choice has been changed. We could not tell you this before, because it would have changed how you read the list.",
+      "Not noticing a change is common and says nothing bad about you.",
+      "Please do not tell other people about the swaps until the study is over (mid-January 2027).",
+      "You are welcome to forward the link to other adults you know."
+    ]
+  }
+}

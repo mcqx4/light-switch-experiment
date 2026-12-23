@@ -1,0 +1,32 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# R / OS / editors
+.Rhistory
+.RData
+.Rproj.user/
+.DS_Store
+.idea/
+
+# Output of the technical model check (pilot items only, not study data)
+data/check/
+
+# Simulated data (scripts/collect.py simulate) and the lock of a running collection
+sim/
+data/.lock
+
+# Local tools
+.claude/
+.wrangler/
+node_modules/
+
+# Spending is settled within the team
+data/costs.csv
