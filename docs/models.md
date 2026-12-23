@@ -40,7 +40,7 @@ It has to come first for every model. Anthropic, Google and DeepSeek have a syst
 
 The pre-registration named Anthropic, OpenAI, DeepSeek and Mistral as a *provisional* sample and left the final choice open until data collection. Google's model was chosen in place of Mistral's on 23 December 2026, before any model had been called.
 
-Reason: **TODO, to be stated by the team before the freeze.**
+Reason: the study takes top-tier models, and in the team's judgement Google's models are ahead of Mistral's on public benchmarks.
 
 ## What the models can know about the study
 
