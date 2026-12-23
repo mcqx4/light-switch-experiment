@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite it as below."
+title: "The Light-Switch Experiment: do language models notice a swap of their own choice in reactive and continuous modes?"
+type: dataset
+authors:
+  - family-names: Kurina
+    given-names: Anastasia
+    affiliation: "Université PSL"
+  - family-names: Protasov
+    given-names: Artem
+    affiliation: "Université PSL"
+  - family-names: Trokay
+    given-names: Anton
+    affiliation: "Université PSL"
+date-released: 2026-11-22
+repository-code: "https://github.com/mcqx4/light-switch-experiment"
