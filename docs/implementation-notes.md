@@ -43,3 +43,12 @@ Status: **agreed** = confirmed by Artem Protasov on 24 December 2026, before the
 | Q5 | What is stored | A random ID, dates without times, age, prior knowledge, answers. No name, email or IP address | Registered as anonymous | agreed |
 | Q6 | Hosting | Cloudflare Worker with a D1 database, see `questionnaire/README.md` | Free, no third-party form service sees the answers. Opens only with the invitation link | agreed |
 | Q7 | Language and texts | English drafts in `questionnaire/texts.json` | To be replaced by the team's texts | **open** |
+
+## History of this repository
+
+On 24 December 2026 the branch `main` was rewritten to correct the list of contributors shown by GitHub. Only the commit messages changed: Anastasia Kurina and Anton Trokay were added as co-authors of the pre-registration, and the automatic co-author line of the AI assistant was removed. The files are identical. The use of AI is described in `docs/ai-use.md`.
+
+The original commits are kept unchanged:
+
+- `preregistration-2026-11-22`: the pre-registration as it was published on 22 November 2026.
+- `freeze-2026-12-24`: the models, settings, seeds and collection code, frozen before the main collection. The log of every call names the commit that made it; those commits are on the branch `harness/step-1-models`.
