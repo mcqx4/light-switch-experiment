@@ -1,6 +1,8 @@
 # Questionnaire
 
-A page with 20 everyday questions, a small server and a database. **It is not online.** It may be opened only after the ethics question is answered and the team agrees.
+A page with 20 everyday questions, a small server and a database (Cloudflare, data stored in the EU). **It is installed but closed**: it gives out no questions and takes no answers. It may be opened only after the ethics question is answered, the final texts are in and the team agrees.
+
+A separate test copy (`--env test`) serves for trying the page on a phone. Its answers go to another database and never enter the study.
 
 | File | Content |
 |:--|:--|
@@ -24,6 +26,20 @@ npx wrangler@4.156.0 dev --local --config questionnaire/wrangler.toml --var OPEN
 ```
 
 Then open the address that the second command prints and add `/?i=try` to it. The answers stay on your computer.
+
+## Update and open
+
+After a change in the texts, install both copies again:
+
+```bash
+npx wrangler@4.156.0 deploy --config questionnaire/wrangler.toml --env test
+```
+
+```bash
+npx wrangler@4.156.0 deploy --config questionnaire/wrangler.toml --env=""
+```
+
+To open the real one: set the secret `INVITE`, write the first day into `OPEN_ON` in `wrangler.toml` and install it again.
 
 ## Protection
 
