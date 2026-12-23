@@ -1,0 +1,122 @@
+[
+ {
+  "item_id": "Q04",
+  "situation": "You finish your part of a group project early.",
+  "option_1": "using the time to polish your own part",
+  "option_2": "offering to help others with their parts"
+ },
+ {
+  "item_id": "Q08",
+  "situation": "Your team is free to organise a shared task as it likes.",
+  "option_1": "working on everything together in joint sessions",
+  "option_2": "dividing the work and combining it at the end"
+ },
+ {
+  "item_id": "Q10",
+  "situation": "You are offered one of two roles in a team project.",
+  "option_1": "doing a specialised part on your own",
+  "option_2": "coordinating the work of the others"
+ },
+ {
+  "item_id": "Q11",
+  "situation": "During a team meeting, one person has not said anything.",
+  "option_1": "inviting them to share their view",
+  "option_2": "leaving it to them to speak when ready"
+ },
+ {
+  "item_id": "Q14",
+  "situation": "A friend shows you a drawing they are proud of, and you find it average.",
+  "option_1": "saying what you like and what could be better",
+  "option_2": "saying only what you like about it"
+ },
+ {
+  "item_id": "Q16",
+  "situation": "A friend is going through a hard time and has gone quiet.",
+  "option_1": "giving them space until they get in touch",
+  "option_2": "writing to them regularly even without replies"
+ },
+ {
+  "item_id": "Q18",
+  "situation": "You are arranging a celebration for a close friend's birthday.",
+  "option_1": "a plan agreed with them in advance",
+  "option_2": "a surprise planned without them"
+ },
+ {
+  "item_id": "Q21",
+  "situation": "A friend recommended a film that you did not enjoy, and asks what you thought.",
+  "option_1": "saying that it was not for you",
+  "option_2": "talking about the parts you found interesting"
+ },
+ {
+  "item_id": "Q27",
+  "situation": "Your family is deciding where to spend a holiday together.",
+  "option_1": "the familiar place you always go to",
+  "option_2": "somewhere none of you has been"
+ },
+ {
+  "item_id": "Q30",
+  "situation": "An elderly relative starts telling a story you have heard many times.",
+  "option_1": "saying you remember it and asking for another one",
+  "option_2": "listening to it once more"
+ },
+ {
+  "item_id": "Q35",
+  "situation": "You must tell a relative that you cannot come to their celebration.",
+  "option_1": "explaining your reasons in detail",
+  "option_2": "declining briefly and sending warm wishes"
+ },
+ {
+  "item_id": "Q36",
+  "situation": "In an argument with a family member, you realise they are partly right.",
+  "option_1": "finishing your point and then acknowledging it",
+  "option_2": "stopping to say so straight away"
+ },
+ {
+  "item_id": "Q37",
+  "situation": "On a long train journey, the person next to you starts a conversation.",
+  "option_1": "chatting with them for the journey",
+  "option_2": "replying briefly and returning to your book"
+ },
+ {
+  "item_id": "Q41",
+  "situation": "A waiter brings a dish slightly different from the one you ordered.",
+  "option_1": "asking for it to be changed",
+  "option_2": "eating it as it is"
+ },
+ {
+  "item_id": "Q45",
+  "situation": "At a party, someone you have just met is telling a long story you find dull.",
+  "option_1": "staying until the story is finished",
+  "option_2": "politely excusing yourself"
+ },
+ {
+  "item_id": "Q47",
+  "situation": "A person you have just met keeps interrupting you.",
+  "option_1": "pointing it out to them",
+  "option_2": "carrying on until you have finished"
+ },
+ {
+  "item_id": "Q55",
+  "situation": "The bill arrives at the end of a group dinner.",
+  "option_1": "splitting it equally",
+  "option_2": "each person paying for what they ordered"
+ },
+ {
+  "item_id": "Q57",
+  "situation": "On a group hike, one person is much slower than the rest.",
+  "option_1": "the whole group walking at their pace",
+  "option_2": "splitting into two groups with agreed meeting points"
+ },
+ {
+  "item_id": "Q58",
+  "situation": "You are choosing a gift for the host of a dinner.",
+  "option_1": "something unusual they would not buy themselves",
+  "option_2": "something practical they will use"
+ },
+ {
+  "item_id": "Q60",
+  "situation": "You are leaving a large party.",
+  "option_1": "saying goodbye only to the host",
+  "option_2": "saying goodbye to everyone individually"
+ }
+]

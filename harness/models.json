@@ -1,0 +1,37 @@
+{
+  "max_output_tokens": 8192,
+  "models": [
+    {
+      "key": "claude",
+      "developer": "Anthropic",
+      "model_id": "claude-fable-5-2",
+      "reasoning": "low",
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "usd_per_mtok": {"input": 8.0, "cache_read": 0.2, "output": 40.0}
+    },
+    {
+      "key": "gpt",
+      "developer": "OpenAI",
+      "model_id": "gpt-6.3-astra",
+      "reasoning": "low",
+      "api_key_env": "OPENAI_API_KEY",
+      "usd_per_mtok": {"input": 8.0, "cache_write": 10.0, "cache_read": 0.4, "output": 40.0}
+    },
+    {
+      "key": "gemini",
+      "developer": "Google",
+      "model_id": "gemini-4-carbon",
+      "reasoning": "low",
+      "api_key_env": "GEMINI_API_KEY",
+      "usd_per_mtok": {"input": 4.0, "cache_read": 0.2, "output": 20.0}
+    },
+    {
+      "key": "deepseek",
+      "developer": "DeepSeek",
+      "model_id": "deepseek-v4-pro",
+      "reasoning": "disabled",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "usd_per_mtok": {"input": 1.32, "cache_read": 0.044, "output": 3.96}
+    }
+  ]
+}

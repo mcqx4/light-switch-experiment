@@ -1,0 +1,21 @@
+# NOT DEPLOYED. The questionnaire is published only after the team agrees and
+# Alexey has replied. OPEN_ON empty = closed to everyone.
+name = "everyday-choices"
+main = "worker.js"
+compatibility_date = "2026-10-30"
+workers_dev = true
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+
+[vars]
+OPEN_ON = ""
+
+[observability]
+enabled = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "everyday-choices"
+database_id = "to-be-created"

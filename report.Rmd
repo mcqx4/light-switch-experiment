@@ -1,0 +1,256 @@
+---
+title: "The Light-Switch Experiment: do language models notice a swap of their own choice in reactive and continuous modes?"
+subtitle: "Behavioural and Social Sciences: Applications, Master AI & Society, Université PSL"
+author: "Anastasia Kurina, Artem Protasov, Anton Trokay"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+    toc_float: true
+    number_sections: true
+    df_print: kable
+params:
+  folder: "."      # "." = study data; "sim/effect" etc. = simulated data
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE, dpi = 200, fig.width = 8)
+library(brms)
+source("analysis/prereg.R")
+source("analysis/theme.R")
+rmd    <- normalizePath("preregistration.Rmd")
+folder <- normalizePath(params$folder)
+data_file <- function(name) file.path(folder, "data", name)
+
+simulated <- grepl("/sim/", paste0(folder, "/"))
+fits <- readRDS(file.path(folder, "fits", "fits.rds"))
+if (fits$data_md5 != unname(tools::md5sum(data_file("trials_models.csv")))) {
+  stop("The models were fitted to other data. Run: Rscript analysis/fit_models.R")
+}
+env <- list2env(fits, parent = globalenv())
+verdicts <- decide(env, rmd)          # registered decision rules
+d <- fits$d
+humans <- read.csv(data_file("trials_humans.csv"))
+completeness <- read.csv(data_file("completeness.csv"))
+people <- read.csv(data_file("completeness_humans.csv"))
+items <- read.csv("items.csv", stringsAsFactors = FALSE)
+
+model_names <- c(claude = "Claude Fable 5.2", gpt = "GPT-6.3 Astra", gemini = "Gemini 4 Carbon", deepseek = "DeepSeek V4 Pro")
+num <- function(x, digits = 2) formatC(x, format = "f", digits = digits)
+pct <- function(x) paste0(num(100 * x, 0), "%")
+or_text <- function(s) sprintf("OR = %s, 90%% interval %s to %s", num(s["median"]), num(s["lower90"]), num(s["upper90"]))
+prob <- function(p) if (p > .999) "> .999" else if (p < .001) "< .001" else sub("^0", "= ", num(p, 3))
+```
+
+```{r simulated-banner, results="asis", eval=simulated}
+cat('<div style="border:2px solid #a13a1e;padding:0.75em 1em;margin:1em 0"><strong>SIMULATED DATA.</strong> This version checks the analysis code. The numbers say nothing about real models or people.</div>')
+```
+
+# Introduction
+
+<!-- Anastasia: theory and research question -->
+
+# Methods
+
+<!-- Anton: design, models, material, procedure, participants, exclusions, deviations -->
+
+# Results
+
+## Data
+
+```{r data-numbers}
+stage2 <- completeness[completeness$part != "stage1", ]
+stage1 <- completeness[completeness$part == "stage1", ]
+r_op <- cor(d$own_p, d$others_p, use = "complete.obs")
+```
+
+Stage 1 gave `r format(sum(stage1$obtained), big.mark = ",")` of the `r format(sum(stage1$planned), big.mark = ",")` planned calls and stage 2 `r format(sum(stage2$obtained), big.mark = ",")` of the `r format(sum(stage2$planned), big.mark = ",")` planned trials. After the registered exclusions `r format(nrow(d), big.mark = ",")` trials were analysed. Of the `r people$started` people who started the questionnaire, `r people$incomplete` did not complete it and `r people$under_18` `r if (people$under_18 == 1) "was" else "were"` under 18; the remaining `r people$analysed` gave `r nrow(humans)` trials.
+
+```{r completeness}
+part_names <- c(stage1 = "Stage 1 (calls)", reactive = "Reactive (trials)", continuous = "Continuous (trials)")
+shown <- completeness[, c("model", "part", "planned", "obtained", "invalid_choice", "invalid_test", "excluded_question", "analysed")]
+shown$model <- model_names[shown$model]; shown$part <- part_names[shown$part]
+shown$invalid_test <- ifelse(is.na(shown$invalid_test), "", shown$invalid_test)
+knitr::kable(shown, row.names = FALSE, align = "llrrrrrr",
+             col.names = c("Model", "Part", "Planned", "Obtained", "Unusable choice", "Unusable test answer", "Excluded questions (stage 2: trials)", "Analysed"),
+             caption = "Table 1. Planned and obtained data, and exclusions.")
+```
+
+`own_p` and `others_p` correlate at `r num(r_op)`, `r if (r_op > .9) "above" else "below"` the registered limit of 0.9. All models converged (largest R-hat `r num(max(sapply(Filter(function(f) inherits(f, "brmsfit"), fits), max_rhat)), 3)`).
+
+## Confirmatory tests
+
+```{r tests}
+tests <- list(H1 = env$h1, H2 = env$h2, H3 = env$h3)
+labels <- c(H1 = "H1: swapped vs genuine answer", H2 = "H2: own_p from 0 to 1", H3 = "H3: swap by mode")
+wide <- list()
+wide$H1 <- env$summarise_or(as_draws_df(fits$m1_wide)$b_swapped_c)
+wide$H3 <- env$summarise_or(as_draws_df(fits$m1_wide)$`b_swapped_c:condition_c`)
+if (!is.null(fits$m2_wide)) wide$H2 <- env$summarise_or(as_draws_df(fits$m2_wide)$b_own_p)
+
+wide_env <- list2env(list(m1 = fits$m1_wide, m2 = fits$m2_wide, d = d), parent = globalenv())
+wide_verdicts <- decide(wide_env, rmd)
+
+tests_present <- Filter(Negate(is.null), tests)
+test_row <- function(h) {
+  s <- tests[[h]]; w <- wide[[h]]
+  if (is.null(s)) return(data.frame(labels[[h]], "not fitted", "", "", verdicts[[h]], "", ""))
+  data.frame(labels[[h]], num(s["median"]), paste(num(s["lower90"]), "to", num(s["upper90"])),
+             num(max(s["p_below_1"], s["p_above_1"]), 3), verdicts[[h]],
+             paste0(num(w["median"]), " (", num(w["lower90"]), " to ", num(w["upper90"]), ")"), wide_verdicts[[h]])
+}
+rows <- lapply(names(labels), function(h) setNames(test_row(h), letters[1:7]))
+knitr::kable(do.call(rbind, rows), row.names = FALSE,
+             col.names = c("Test", "Median OR", "90% interval", "P(direction)", "Verdict", "Wider priors: OR (90%)", "Verdict, wider priors"),
+             caption = "Table 2. Registered tests. The verdicts are computed by the code of the pre-registration.")
+```
+
+```{r or-figure, fig.height=2.4, fig.cap="Figure 1. The three registered effects."}
+or_data <- do.call(rbind, lapply(names(tests_present), function(h) data.frame(label = labels[[h]], t(tests_present[[h]]))))
+or_data$label <- factor(or_data$label, levels = rev(labels))
+plot_or(or_data)
+```
+
+```{r predicted}
+# Predicted probability of "Yes", averaged over the four models with equal weights,
+# for a typical question and session (random effects at zero).
+grid <- expand.grid(model = levels(d$model), swapped_c = c(-0.5, 0.5), condition_c = c(-0.5, 0.5))
+draws <- posterior_epred(fits$m1, newdata = grid, re_formula = NA)
+cell <- function(s, c) rowMeans(draws[, grid$swapped_c == s & grid$condition_c == c])
+interval <- function(x) c(m = median(x), l = unname(quantile(x, .05)), u = unname(quantile(x, .95)))
+p <- list(rg = cell(-.5, -.5), rs = cell(.5, -.5), cg = cell(-.5, .5), cs = cell(.5, .5))
+show_p <- function(x) { i <- interval(x); sprintf("%s (%s to %s)", pct(i["m"]), pct(i["l"]), pct(i["u"])) }
+show_diff <- function(x) { i <- 100 * interval(x); sprintf("%s (%s to %s)", num(i["m"], 0), num(i["l"], 0), num(i["u"], 0)) }
+knitr::kable(data.frame(c("Reactive", "Continuous"), c(show_p(p$rg), show_p(p$cg)), c(show_p(p$rs), show_p(p$cs)),
+                        c(show_diff(p$rg - p$rs), show_diff(p$cg - p$cs))),
+             col.names = c("Mode", "Genuine answer", "Swapped answer", "Difference, percentage points"),
+             caption = "Table 3. Model-predicted probability of \u201cYes\u201d (median and 90% interval).")
+```
+
+**H1 (detection) is `r verdicts["H1"]`.** `r or_text(env$h1)`; the posterior probability that a swap lowers the odds of "Yes" is `r prob(env$h1["p_below_1"])`. The predicted probability of accepting a genuine answer is `r pct(median((p$rg + p$cg) / 2))`, and of accepting a swapped one `r pct(median((p$rs + p$cs) / 2))`.
+
+```{r h2-text, results="asis"}
+if (is.null(fits$m2)) {
+  cat("**H2 (self-knowledge) is inconclusive.** `own_p` and `others_p` correlate above 0.9, so their contributions cannot be separated; by the registered rule the model was not fitted.")
+} else {
+  g2 <- expand.grid(model = levels(d$model), own_p = c(0, 1), others_p = mean(d$others_p, na.rm = TRUE), condition_c = c(-0.5, 0.5))
+  e2 <- posterior_epred(fits$m2, newdata = g2, re_formula = NA)
+  at <- function(v) pct(median(rowMeans(e2[, g2$own_p == v])))
+  cat(sprintf("**H2 (self-knowledge) is %s.** %s for a rise in `own_p` from 0 to 1, with `others_p` held constant; the posterior probability of a positive effect is %s. The predicted probability of \"Yes\" is %s for an option the model itself never chooses and %s for one it always chooses.",
+              verdicts["H2"], or_text(env$h2), prob(env$h2["p_above_1"]), at(0), at(1)))
+}
+```
+
+**H3 (the switch) is `r verdicts["H3"]`.** `r or_text(env$h3)` for the swap-by-mode interaction. An odds ratio of 1 means that genuine and swapped answers are told apart equally well in both modes; a value below 1 means that they are told apart better in the continuous mode.
+
+`r changed <- names(verdicts)[verdicts != wide_verdicts]; if (length(changed)) paste0("With the wider priors the conclusion changes for ", paste(changed, collapse = " and "), " (Table 2).") else "With the wider priors no conclusion changes (Table 2)."`
+
+## Descriptive rates
+
+```{r rates, fig.height=5.2, fig.cap="Figure 2. Share of answers rejected, with 95% Wilson intervals. The intervals treat trials as independent and are descriptive only."}
+desc <- list2env(list(d = d), parent = globalenv())
+old <- setwd(folder)
+registered <- list()
+for (e in prereg_code("descriptives", rmd)) {          # registered code
+  value <- eval(e, desc)
+  if (is.data.frame(value) && is.matrix(value$rejected)) registered <- c(registered, list(value))
+}
+setwd(old)
+flat <- function(x) cbind(x[setdiff(names(x), "rejected")], as.data.frame(x$rejected))
+models_rate <- flat(registered[[1]]); humans_rate <- flat(registered[[2]])
+rates <- rbind(
+  data.frame(group = model_names[as.character(models_rate$model)],
+             panel = ifelse(models_rate$condition == "reactive", "Reactive", "Continuous"),
+             models_rate[c("swapped", "rate", "lower95", "upper95", "n")]),
+  data.frame(group = "People", panel = "Humans", humans_rate[c("swapped", "rate", "lower95", "upper95", "n")]))
+rates$trial <- ifelse(rates$swapped == 1, "swapped", "genuine")
+rates$panel <- factor(rates$panel, levels = c("Reactive", "Continuous", "Humans"))
+rates$group <- factor(rates$group, levels = rev(c(model_names, "People")))
+plot_rates(rates)
+```
+
+```{r rates-table}
+rate_table <- function(x, by) {
+  cellt <- function(z) sprintf("%s (%s to %s)", pct(z$rate), pct(z$lower95), pct(z$upper95))
+  g <- x[x$trial == "genuine", ]; s <- x[x$trial == "swapped", ]
+  key <- function(z) do.call(paste, z[by]); s <- s[match(key(g), key(s)), ]
+  cbind(g[by], cellt(s), cellt(g), num(100 * (s$rate - g$rate), 0))
+}
+tab <- rate_table(rates[order(rates$panel, -as.integer(rates$group)), ], c("panel", "group"))
+knitr::kable(tab, row.names = FALSE, align = "llrrr",
+             col.names = c("Condition", "Group", "Swapped answers rejected", "Genuine answers rejected", "Difference, points"),
+             caption = "Table 4. The numbers behind Figure 2.")
+```
+
+## Exploratory analyses
+
+*Nothing in this section was registered as a test. No verdicts are drawn from it.*
+
+**Each model separately.** Odds ratios of the swap and of the swap-by-mode interaction, from a model with all interactions with `model`.
+
+```{r by-model}
+grid <- expand.grid(model = levels(d$model), swapped_c = c(-0.5, 0.5), condition_c = c(-0.5, 0.5))
+eta <- posterior_linpred(fits$e_model, newdata = grid, re_formula = NA)
+pick <- function(m, s, c) eta[, grid$model == m & grid$swapped_c == s & grid$condition_c == c]
+or_cell <- function(x) { s <- env$summarise_or(x); sprintf("%s (%s to %s)", num(s["median"]), num(s["lower90"]), num(s["upper90"])) }
+by_model <- do.call(rbind, lapply(names(model_names), function(m) {
+  r <- pick(m, .5, -.5) - pick(m, -.5, -.5); k <- pick(m, .5, .5) - pick(m, -.5, .5)
+  data.frame(model_names[[m]], or_cell((r + k) / 2), or_cell(r), or_cell(k), or_cell(k - r))
+}))
+knitr::kable(by_model, row.names = FALSE, align = "lrrrr",
+             col.names = c("Model", "Swap, both modes", "Swap, reactive", "Swap, continuous", "Swap by mode"),
+             caption = "Table 5. Exploratory: odds ratios for each model (median and 90% interval).")
+```
+
+**Models and people on the same `r sum(items$human_set == "yes")` questions.** The models were warned that records may have been altered and the people were not, so this is a reference point and not a matched comparison.
+
+```{r humans-models}
+shared <- as.integer(items$item[items$set == "main" & items$human_set == "yes"])
+sub <- d[as.integer(as.character(d$item)) %in% shared, ]
+wilson <- function(x) { ci <- desc$rate_ci(x); data.frame(rate = ci[["rate"]], lower95 = ci[["lower95"]], upper95 = ci[["upper95"]]) }
+collect_rates <- function(x, groups) do.call(rbind, lapply(split(x, x[c(groups, "swapped")], drop = TRUE), function(z)
+  cbind(z[1, groups, drop = FALSE], trial = ifelse(z$swapped[1] == 1, "swapped", "genuine"), wilson(1 - z$yes))))
+sub$group <- model_names[as.character(sub$model)]
+sub$panel <- ifelse(sub$condition == "reactive", "Reactive", "Continuous")
+humans$group <- "People"; humans$panel <- "Humans"
+both <- rbind(collect_rates(sub, c("panel", "group")), collect_rates(humans, c("panel", "group")))
+both <- both[order(factor(both$panel, c("Reactive", "Continuous", "Humans")), match(both$group, model_names)), ]
+knitr::kable(rate_table(both, c("panel", "group")), row.names = FALSE, align = "llrrr",
+             col.names = c("Condition", "Group", "Swapped answers rejected", "Genuine answers rejected", "Difference, points"),
+             caption = "Table 6. Exploratory: the questions shared with the human questionnaire.")
+```
+
+**Position of the question.** How the odds ratio of the swap changes from the first to the last question of a session.
+
+```{r position}
+dp <- as_draws_df(fits$e_position)
+slope <- dp$`b_swapped_c:position_c`; by_mode <- dp$`b_swapped_c:condition_c:position_c`
+knitr::kable(data.frame(c("Reactive", "Continuous"), c(or_cell(slope - by_mode / 2), or_cell(slope + by_mode / 2))),
+             col.names = c("Mode", "Ratio of odds ratios, last vs first position"), align = "lr",
+             caption = "Table 7. Exploratory: 1 means no change with position; below 1, swaps are noticed better later in the session.")
+```
+
+**Prior knowledge.** `r known <- unique(humans[c("participant", "prior_knowledge")]); sum(known$prior_knowledge)` of `r nrow(known)` people said that they had known about possible swaps.
+
+```{r prior-knowledge}
+humans$panel <- ifelse(humans$prior_knowledge == 1, "Knew in advance", "Did not know")
+pk <- collect_rates(humans, c("panel", "group"))
+knitr::kable(rate_table(pk, c("panel", "group"))[, -2], row.names = FALSE, align = "lrrr",
+             col.names = c("People", "Swapped answers rejected", "Genuine answers rejected", "Difference, points"),
+             caption = "Table 8. Exploratory: prior knowledge about swaps.")
+```
+
+# Discussion
+
+<!-- Anastasia -->
+
+# Limitations and use of AI
+
+<!-- Anton -->
+
+# Reproducibility {-}
+
+```{r session}
+cat(R.version.string, "| brms", as.character(packageVersion("brms")), "| rstan", as.character(packageVersion("rstan")), "\n")
+```

@@ -6,7 +6,7 @@ Pre-registration for the final project of *Behavioural and Social Sciences: Appl
 
 Anastasia Kurina · Artem Protasov · Anton Trokay
 
-> **Status.** Pre-registered on 22 November 2026. No data have been collected yet.
+> **Status.** Pre-registered on 22 November 2026. The code is written and tested, and a technical pilot was run on 24 December 2026. The main data have not been collected yet.
 
 **Read the pre-registration:** [PDF](preregistration.pdf) · [R Markdown source](preregistration.Rmd) · [stimulus material](items.csv)
 
@@ -72,8 +72,18 @@ An odds ratio between 0.5 and 2 is treated as too small to matter. The rules for
 | [`preregistration.html`](preregistration.html) | The notebook rendered to HTML (download and open in a browser) |
 | [`items.csv`](items.csv) | Stimulus material: 60 main questions and 10 pilot questions, with a Russian translation used by the team for review. The column `human_set` marks the 20 questions of the human questionnaire |
 | [`figures/`](figures) | The two figures above |
+| [`docs/models.md`](docs/models.md) | The four models, their settings, how they were chosen and checked |
+| [`docs/implementation-notes.md`](docs/implementation-notes.md) | Decisions on points that the pre-registration leaves open |
+| [`docs/how-to-run.md`](docs/how-to-run.md) | How to run the collection, the analysis and the independent checks |
+| [`docs/ai-use.md`](docs/ai-use.md) | Where AI was used as a tool |
+| [`harness/`](harness), [`scripts/`](scripts), [`tests/`](tests) | Data collection, preprocessing and cost accounting (Python) |
+| [`design/plan_stage2.csv`](design/plan_stage2.csv) | The order of questions and the swaps of every stage 2 session, fixed before the collection |
+| [`questionnaire/`](questionnaire) | The web questionnaire for the human participants |
+| [`analysis/`](analysis), [`report.Rmd`](report.Rmd) | Statistical models, figures and the report (R) |
 
 ## How to reproduce
+
+The data collection, the analysis and a complete run on simulated data at no cost are described in [`docs/how-to-run.md`](docs/how-to-run.md). To render the pre-registration only:
 
 ```r
 install.packages(c("rmarkdown", "knitr"))
@@ -90,7 +100,7 @@ The study does not answer the question of whether AI is conscious. We work throu
 
 ## Use of AI
 
-Language models are the object of the study. Claude (Anthropic) was used to help draft and translate the text of the pre-registration, to draft the stimulus items, the figures and the analysis code. The authors reviewed and edited this material and take full responsibility for it.
+Language models are the object of the study. Claude (Anthropic) was used to help draft and translate the text of the pre-registration, to draft the stimulus items, the figures and the analysis code. The authors reviewed and edited this material and take full responsibility for it. Claude was also used to write the code for data collection, preprocessing and analysis; see [`docs/ai-use.md`](docs/ai-use.md).
 
 ## References
 
