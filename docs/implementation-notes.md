@@ -42,7 +42,7 @@ Status: **agreed** = confirmed by Artem Protasov on 24 December 2026, before the
 | Q4 | What counts towards the 30 | Completed questionnaires of adults. The page closes at 30 or after 14 days | Otherwise exclusions would shrink the sample | agreed |
 | Q5 | What is stored | A random ID, dates without times, age, prior knowledge, answers. No name, email or IP address | Registered as anonymous | agreed |
 | Q6 | Hosting | Cloudflare Worker with a D1 database, see `questionnaire/README.md` | Free, no third-party form service sees the answers. Opens only with the invitation link | agreed |
-| Q7 | Language and texts | English drafts in `questionnaire/texts.json` | To be replaced by the team's texts | **open** |
+| Q7 | Language and texts | English drafts in `questionnaire/texts.json` | The questionnaire was opened with these texts on 29 December 2026 | settled |
 
 ## History of this repository
 

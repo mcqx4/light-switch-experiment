@@ -6,7 +6,7 @@ A separate test copy (`--env test`) serves for trying the page on a phone. Its a
 
 | File | Content |
 |:--|:--|
-| `texts.json` | All texts that participants read (drafts, to be replaced by the team's) |
+| `texts.json` | All texts that participants read (in use since the opening) |
 | `items.json` | The 20 questions, generated from `items.csv` |
 | `public/` | The page |
 | `worker.js` | The server: gives out the questionnaire, draws the 10 swaps, checks and stores the answers |
