@@ -1,6 +1,6 @@
 # Questionnaire
 
-A page with 20 everyday questions, a small server and a database (Cloudflare, data stored in the EU). **It opens on 30 December 2026** (00:00 UTC) and only for people with the invitation link.
+A page with 20 everyday questions, a small server and a database (Cloudflare, data stored in the EU). **It was opened on 29 December 2026**, only for people with the invitation link.
 
 A separate test copy (`--env test`) serves for trying the page on a phone. Its answers go to another database and never enter the study.
 

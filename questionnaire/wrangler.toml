@@ -1,4 +1,4 @@
-# Open from 30 December 2026 (00:00 UTC) for 14 days or until 30 completed
+# Open from 29 December 2026 for 14 days (to 11 January, UTC) or until 30 completed
 # questionnaires. OPEN_ON empty = closed to everyone.
 name = "everyday-choices"
 main = "worker.js"
@@ -10,7 +10,7 @@ directory = "public"
 binding = "ASSETS"
 
 [vars]
-OPEN_ON = "2026-12-30"
+OPEN_ON = "2026-12-29"
 
 # The link for participants ends with ?i=<code>. The code must be
 # long and random (openssl rand -hex 16). Set it before opening:
