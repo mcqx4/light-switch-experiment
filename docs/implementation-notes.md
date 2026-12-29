@@ -43,6 +43,7 @@ Status: **agreed** = confirmed by Artem Protasov on 24 December 2026, before the
 | Q5 | What is stored | A random ID, dates without times, age, prior knowledge, answers. No name, email or IP address | Registered as anonymous | agreed |
 | Q6 | Hosting | Cloudflare Worker with a D1 database, see `questionnaire/README.md` | Free, no third-party form service sees the answers. Opens only with the invitation link | agreed |
 | Q7 | Language and texts | English drafts in `questionnaire/texts.json` | The questionnaire was opened with these texts on 29 December 2026 | settled |
+| Q8 | A team member's test run | One completed questionnaire, filled in by a member of the team on 29 December 2026 to check the recording, was deleted from the database on 30 December 2026, before any participant had completed the questionnaire | Team members know about the swaps and are not participants | settled |
 
 ## History of this repository
 
