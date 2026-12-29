@@ -130,7 +130,7 @@ Students of the Master AI & Society, Université PSL.
 |:--|:--|:--|
 | Artem Protasov | [@mcqx4](https://github.com/mcqx4) | Data collection from the models, questionnaire software, statistical analysis, results |
 | Anton Trokay | [@AntonyTroject](https://github.com/AntonyTroject) | Independent check of the code and data, recruitment of participants, methods |
-| Anastasia Kurina | [@kr0nl](https://github.com/kr0nl) | Questionnaire texts, log of deviations, recruitment of participants, theory and discussion |
+| Anastasia Kurina | [@kr0nl](https://github.com/kr0nl) | Questionnaire texts, methods of data collection & analysis, log of deviations, recruitment of participants, theory and discussion |
 
 ## Use of AI
 
