@@ -1,6 +1,6 @@
 # Questionnaire
 
-A page with 20 everyday questions, a small server and a database (Cloudflare, data stored in the EU). **It is installed but closed**: it gives out no questions and takes no answers. It may be opened only after the ethics question is answered, the final texts are in and the team agrees.
+A page with 20 everyday questions, a small server and a database (Cloudflare, data stored in the EU). **It opens on 30 December 2026** (00:00 UTC) and only for people with the invitation link.
 
 A separate test copy (`--env test`) serves for trying the page on a phone. Its answers go to another database and never enter the study.
 

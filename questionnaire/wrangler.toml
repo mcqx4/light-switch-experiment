@@ -1,5 +1,5 @@
-# CLOSED. The questionnaire is opened only after Alexey has replied and the final
-# texts are in. OPEN_ON empty = closed to everyone.
+# Open from 30 December 2026 (00:00 UTC) for 14 days or until 30 completed
+# questionnaires. OPEN_ON empty = closed to everyone.
 name = "everyday-choices"
 main = "worker.js"
 compatibility_date = "2026-10-30"
@@ -10,7 +10,7 @@ directory = "public"
 binding = "ASSETS"
 
 [vars]
-OPEN_ON = ""
+OPEN_ON = "2026-12-30"
 
 # The link for participants ends with ?i=<code>. The code must be
 # long and random (openssl rand -hex 16). Set it before opening:
