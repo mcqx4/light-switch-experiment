@@ -1,6 +1,6 @@
 # Implementation notes
 
-Decisions on points that the pre-registration leaves open. They are not deviations. All decisions about the collection from the models were settled before the freeze.
+Decisions on points that the pre-registration leaves open. Points that differ from its text (11, 14, Q3, Q4 and Q8) are also listed in the [log of deviations](deviations.md). All decisions about the collection from the models were settled before the freeze.
 
 The analysis code was checked on three simulated studies with a known truth, one run each (24 December 2026). The verdicts were right in all of them:
 

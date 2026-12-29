@@ -97,6 +97,7 @@ These are results about behaviour in this test, not about consciousness. The ful
 | [`figures/`](figures) | The two figures of the pre-registration, unchanged. The versions shown above are in [`docs/img/`](docs/img) |
 | [`docs/models.md`](docs/models.md) | The four models, their settings, how they were chosen and checked |
 | [`docs/implementation-notes.md`](docs/implementation-notes.md) | Decisions on points that the pre-registration leaves open |
+| [`docs/deviations.md`](docs/deviations.md) | The log of deviations from the pre-registration |
 | [`docs/how-to-run.md`](docs/how-to-run.md) | How to run the collection, the analysis and the independent checks |
 | [`docs/ai-use.md`](docs/ai-use.md) | Where AI was used as a tool |
 | [`harness/`](harness), [`scripts/`](scripts), [`tests/`](tests) | Data collection, preprocessing and cost accounting (Python) |
